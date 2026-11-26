@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply antialiased font-sans;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent/50 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+
+  /* Selection highlight */
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/10;
+  }
+  .glass-card-hover:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-3xl sm:text-4xl font-bold mb-2;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-light via-accent to-purple-500 bg-clip-text text-transparent;
+  }
+
+  /* Skill badge */
+  .skill-badge {
+    @apply px-3 py-1.5 text-sm font-medium rounded-lg bg-white/5 border border-white/10 text-slate-300
+           hover:bg-accent/10 hover:border-accent/40 hover:text-accent-light transition-all duration-200 cursor-default;
+  }
+
+  /* Button primary */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm
+           bg-accent hover:bg-accent-dark text-white transition-all duration-200
+           shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Button outline */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm
+           border border-white/20 hover:border-accent/50 text-slate-300 hover:text-white
+           transition-all duration-200 hover:bg-white/5 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Timeline line */
+  .timeline-line {
+    @apply absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-accent/30 to-transparent;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200 relative
+           after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-accent
+           after:transition-all after:duration-200 hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(to right, #6366f1, #8b5cf6);
+    padding: 1px;
+    border-radius: 1rem;
+  }
+  .gradient-border > * {
+    @apply bg-surface-800 rounded-[calc(1rem-1px)];
+  }
+}
+
+/* Light theme overrides */
+.light body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+.light .glass-card {
+  @apply bg-white/80 border-slate-200;
+}
+
+.light .glass-card-hover {
+  @apply bg-white/80 border-slate-200 hover:border-accent/40;
+}
+.light .glass-card-hover:hover {
+  background-color: white;
+}
+
+.light .skill-badge {
+  @apply bg-slate-100 border-slate-200 text-slate-700 hover:bg-accent/10 hover:border-accent/40 hover:text-accent-dark;
+}
+
+.light .nav-link { color: #475569; }
+.light .nav-link:hover { color: #0f172a; }
+
+/* ---- Light theme: remap the dark-first utility classes used across sections ---- */
+.light .bg-surface-900 { background-color: #f8fafc; }
+.light .bg-surface-900\/90 { background-color: rgba(248, 250, 252, 0.9); }
+.light .bg-surface-800 { background-color: #f1f5f9; }
+.light .bg-surface-800\/95 { background-color: rgba(255, 255, 255, 0.95); }
+.light .bg-surface-800\/50 { background-color: rgba(241, 245, 249, 0.7); }
+.light .bg-surface-800\/30 { background-color: rgba(226, 232, 240, 0.45); }
+
+.light .bg-white\/5 { background-color: rgba(15, 23, 42, 0.04); }
+.light .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, 0.05); }
+.light .hover\:bg-white\/10:hover { background-color: rgba(15, 23, 42, 0.08); }
+
+.light .border-white\/5 { border-color: rgba(15, 23, 42, 0.08); }
+.light .border-white\/10 { border-color: rgba(15, 23, 42, 0.12); }
+.light .border-white\/20 { border-color: rgba(15, 23, 42, 0.2); }
+
+.light .text-white { color: #0f172a; }
+.light .hover\:text-white:hover { color: #0f172a; }
+.light .text-slate-300 { color: #334155; }
+.light .text-slate-400 { color: #475569; }
+.light .text-slate-500 { color: #64748b; }
+.light .text-slate-600 { color: #64748b; }
+.light .hover\:text-slate-300:hover { color: #1e293b; }
+
+/* Accent & status colours: use deeper shades so text stays readable on light backgrounds */
+.light .text-accent { color: #4f46e5; }
+.light .text-accent-light { color: #4338ca; }
+.light .hover\:text-accent:hover,
+.light .hover\:text-accent-light:hover,
+.light .group:hover .group-hover\:text-accent-light { color: #3730a3; }
+.light .gradient-text { background-image: linear-gradient(to right, #4f46e5, #6d28d9); }
+.light .text-green-400 { color: #15803d; }
+.light .text-blue-400 { color: #1d4ed8; }
+.light .text-amber-400 { color: #b45309; }
+.light .text-red-400 { color: #b91c1c; }
+
+/* Keep white text on accent-coloured surfaces (buttons, logo badge, active tabs) */
+.light .bg-accent.text-white,
+.light .bg-accent .text-white,
+.light .btn-primary { color: #ffffff; }
+
+.light .btn-outline { color: #334155; }
+.light .btn-outline:hover { color: #0f172a; background-color: rgba(15, 23, 42, 0.04); }
+
+.light ::-webkit-scrollbar-track { background-color: #e2e8f0; }
+.light ::selection { color: #0f172a; }
+.light *:focus-visible { --tw-ring-offset-color: #f8fafc; }
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-surface-900;
+}
